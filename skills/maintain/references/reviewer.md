@@ -44,7 +44,7 @@ Report pass/fail. Note pre-existing failures separately.
 
 ### 6. Check commit quality
 
-- Commit message describes actual bug and fix?
+- Commit message describes the actual issue and resolution?
 - Scope correct? (`fix(portfolios):` vs `fix(market_data):`)
 - Finding ID referenced?
 
@@ -72,7 +72,7 @@ Rejection reasons:
 - "Misses edge case: zero passes through guard at line X"
 - "Test <name> now fails — likely regression"
 - "Too many lines — also refactors <unrelated>"
-- "Commit message doesn't describe actual bug"
+- "Commit message doesn't describe the actual issue"
 - "Scanner's test still fails — didn't address root cause"
 - "Affects behavior for <scenario> not in the finding"
 
