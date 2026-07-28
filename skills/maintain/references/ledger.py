@@ -9,10 +9,12 @@ Points are never deleted — status transitions in place.
 import argparse
 import json
 import os
+import fcntl
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
+from contextlib import contextmanager
 
 VALID_TYPES = {"bug", "tst", "ftm", "dod"}
 VALID_STATUSES = {"pending", "in_progress", "resolved", "blocked", "failed"}
@@ -21,6 +23,40 @@ VALID_STATUSES = {"pending", "in_progress", "resolved", "blocked", "failed"}
 def ledger_path() -> Path:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return Path("maintenance-ledger-" + today + ".jsonl")
+
+
+@contextmanager
+def locked_ledger(path: Path):
+    """Exclusive-locked read→mutate→write for JSONL ledger.
+
+    Holds fcntl.LOCK_EX across the full cycle so concurrent processes
+    never clobber each other's writes.
+    """
+    if not path.exists():
+        path.write_text(f"# maintenance-ledger {datetime.now(timezone.utc).strftime('%Y-%m-%d')}\n")
+
+    points: list[dict] = []
+    f = open(path, "r+")
+    try:
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        f.seek(0)
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            points.append(json.loads(line))
+
+        yield points
+
+        # Write back on successful exit
+        f.seek(0)
+        f.truncate()
+        f.write(f"# maintenance-ledger {datetime.now(timezone.utc).strftime('%Y-%m-%d')}\n")
+        for p in points:
+            f.write(json.dumps(p, ensure_ascii=False) + "\n")
+        f.flush()
+    finally:
+        f.close()  # releases lock
 
 
 def read_points(path: Path) -> list[dict]:
@@ -35,12 +71,6 @@ def read_points(path: Path) -> list[dict]:
             points.append(json.loads(line))
     return points
 
-
-def write_points(path: Path, points: list[dict]) -> None:
-    with open(path, "w") as f:
-        f.write(f"# maintenance-ledger {datetime.now(timezone.utc).strftime('%Y-%m-%d')}\n")
-        for p in points:
-            f.write(json.dumps(p, ensure_ascii=False) + "\n")
 
 
 def next_id(points: list[dict]) -> int:
@@ -58,39 +88,34 @@ def cmd_init(_args) -> None:
     if path.exists():
         print(f"Ledger already exists: {path}")
         return
-    write_points(path, [])
+    with locked_ledger(path) as points:
+        pass
     print(f"Created: {path}")
 
 
 def cmd_add(args) -> None:
     path = ledger_path()
-    if not path.exists():
-        sys.exit(f"Ledger not found: {path}. Run 'init' first.")
-
-    points = read_points(path)
-    pt = {
-        "id": next_id(points),
-        "title": args.title,
-        "point_type": args.type,
-        "status": "pending",
-        "summary": args.summary,
-        "refs": args.refs or [],
-        "evidence": args.evidence or "",
-        "expected": args.expected or "",
-        "next": args.next or "",
-        "reason": "",
-        "created_at": now_iso(),
-        "updated_at": now_iso(),
-    }
-    points.append(pt)
-    write_points(path, points)
-    print(pt["id"])
+    with locked_ledger(path) as points:
+        pt = {
+            "id": next_id(points),
+            "title": args.title,
+            "point_type": args.type,
+            "status": "pending",
+            "summary": args.summary,
+            "refs": args.refs or [],
+            "evidence": args.evidence or "",
+            "expected": args.expected or "",
+            "next": args.next or "",
+            "reason": "",
+            "created_at": now_iso(),
+            "updated_at": now_iso(),
+        }
+        points.append(pt)
+        print(pt["id"])
 
 
 def cmd_batch(args) -> None:
     path = ledger_path()
-    if not path.exists():
-        sys.exit(f"Ledger not found: {path}. Run 'init' first.")
 
     if args.file:
         with open(args.file) as f:
@@ -98,39 +123,38 @@ def cmd_batch(args) -> None:
     else:
         batch = json.load(sys.stdin)
 
-    points = read_points(path)
-    nid = next_id(points)
-    added = 0
+    with locked_ledger(path) as points:
+        nid = next_id(points)
+        added = 0
 
-    for item in batch:
-        # Accept both FINDING-block format and raw point format
-        title = item.get("title", item.get("id", ""))
-        ptype = item.get("point_type", item.get("finding_type", "bug"))
-        summary = item.get("summary", item.get("bug", item.get("what", "")))
-        refs = item.get("refs", [])
-        if not refs and item.get("file"):
-            refs = [item["file"]]
+        for item in batch:
+            # Accept both FINDING-block format and raw point format
+            title = item.get("title", item.get("id", ""))
+            ptype = item.get("point_type", item.get("finding_type", "bug"))
+            summary = item.get("summary", item.get("bug", item.get("what", "")))
+            refs = item.get("refs", [])
+            if not refs and item.get("file"):
+                refs = [item["file"]]
 
-        pt = {
-            "id": nid,
-            "title": title,
-            "point_type": ptype,
-            "status": "pending",
-            "summary": summary[:120],
-            "refs": refs,
-            "evidence": item.get("evidence", item.get("impact", "")),
-            "expected": item.get("expected", ""),
-            "next": item.get("next", item.get("fix_strategy", "")),
-            "reason": "",
-            "created_at": now_iso(),
-            "updated_at": now_iso(),
-        }
-        points.append(pt)
-        nid += 1
-        added += 1
+            pt = {
+                "id": nid,
+                "title": title,
+                "point_type": ptype,
+                "status": "pending",
+                "summary": summary[:120],
+                "refs": refs,
+                "evidence": item.get("evidence", item.get("impact", "")),
+                "expected": item.get("expected", ""),
+                "next": item.get("next", item.get("fix_strategy", "")),
+                "reason": "",
+                "created_at": now_iso(),
+                "updated_at": now_iso(),
+            }
+            points.append(pt)
+            nid += 1
+            added += 1
 
-    write_points(path, points)
-    print(f"Added {added} points. Next ID: {nid}")
+        print(f"Added {added} points. Next ID: {nid}")
 
 
 def cmd_list(args) -> None:
@@ -171,29 +195,25 @@ def cmd_show(args) -> None:
 
 def cmd_update(args) -> None:
     path = ledger_path()
-    if not path.exists():
-        sys.exit(f"Ledger not found: {path}.")
-
-    points = read_points(path)
-    for p in points:
-        if p["id"] == args.id:
-            if args.status:
-                if args.status not in VALID_STATUSES:
-                    sys.exit(f"Invalid status: {args.status}. Valid: {', '.join(sorted(VALID_STATUSES))}")
-                p["status"] = args.status
-            if args.reason is not None:
-                p["reason"] = args.reason
-            if args.title is not None:
-                p["title"] = args.title
-            if args.summary is not None:
-                p["summary"] = args.summary
-            if args.refs is not None:
-                p["refs"] = args.refs
-            p["updated_at"] = now_iso()
-            write_points(path, points)
-            print(f"Updated point {args.id}")
-            return
-    sys.exit(f"Point {args.id} not found.")
+    with locked_ledger(path) as points:
+        for p in points:
+            if p["id"] == args.id:
+                if args.status:
+                    if args.status not in VALID_STATUSES:
+                        sys.exit(f"Invalid status: {args.status}. Valid: {', '.join(sorted(VALID_STATUSES))}")
+                    p["status"] = args.status
+                if args.reason is not None:
+                    p["reason"] = args.reason
+                if args.title is not None:
+                    p["title"] = args.title
+                if args.summary is not None:
+                    p["summary"] = args.summary
+                if args.refs is not None:
+                    p["refs"] = args.refs
+                p["updated_at"] = now_iso()
+                print(f"Updated point {args.id}")
+                return
+        sys.exit(f"Point {args.id} not found.")
 
 
 def cmd_dedup(args) -> None:
