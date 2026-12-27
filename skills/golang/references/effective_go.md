@@ -1,82 +1,53 @@
-# Effective Go - Coding Style Summary
+# Package design, APIs and ownership
 
-## Formatting
+## Choose boundaries by responsibility
 
-- Use `gofmt` (or `go fmt`) — it handles most formatting automatically
-- Tabs for indentation
-- No line length limit — wrap if line feels too long
-- Fewer parentheses than C/Java — operator precedence is shorter and clearer
+- A small tool can stay in `package main`. For a CLI, parse flags into typed options,
+  inject input/output streams and return errors to `main`. Keep machine output on
+  stdout and diagnostics on stderr. See [GitHub CLI](https://github.com/cli/cli/blob/trunk/pkg/cmd/issue/list/list.go).
+- For applications, prefer flat peer packages under `internal/` by capability.
+  Split files by behavior. Wire adapters in `cmd/`. Hexagonal means imports point
+  inward: the domain must not import transport, database or configuration packages.
+  A CRUD operation need not traverse handler, service and repository wrappers.
+- When ordering matters, separate a deterministic transition `(state, event) →
+  (next state, effects)` from the shell that reads clocks, persists and sends.
+  Test replay and effect order without infrastructure. See [etcd Raft](https://github.com/etcd-io/raft).
+- For a library, expose the smallest useful package. Keep helpers near callers;
+  extract a named capability, not `utils`. See [Go module layouts](https://go.dev/doc/modules/layout).
 
-## Names
+## Design from the call site
 
-- **Packages**: short, lowercase, no underscores (`bytes`, not `bytes_buffer`)
-- **Getters**: `Owner` not `GetOwner` (field: `owner`)
-- **Interfaces**: `-er` suffix (`Reader`, `Writer`, `Formatter`)
-- **MixedCaps**: for multiword names (`maxConnections`, not `max_connections`)
+- Use short package names, `MixedCaps`, consistent initialisms (`userID`) and
+  getters like `Owner()`. Avoid stutter: `queue.New`, not `queue.NewQueue`.
+- Accept a concrete type until callers need interchangeable behavior. Reuse an
+  existing interface such as `io.Reader` or define a narrow port at the consumer.
+  Return concrete types by default. Don't export mocks or mirror every struct.
+- Make zero values useful where possible. Document nil behavior, ownership,
+  blocking, concurrency and errors. Use a constructor for required invariants;
+  use a config struct for related optional settings with clear defaults.
+- Use value receivers for small immutable values, pointers for mutation or
+  noncopyable state. A pointer method on `*T` doesn't make `T` satisfy an interface,
+  even when an addressable value supports the call.
+- Adding a method to a public interface breaks external implementations. Changing
+  a signature to variadic can break function assignments. Prefer a new operation
+  or optional capability; compile representative consumers and executable examples.
+  See [module compatibility](https://go.dev/blog/module-compatibility).
 
-## Control Structures
+## Who can retain or mutate this value?
 
-- No `while` or `do` — use `for` only
-- `switch` has no fall-through; use comma-separated cases instead
-- Don't put opening brace on new line — semicolons will break
+| Contract | Obligation |
+|---|---|
+| Owned | Caller may retain and mutate. Return independent storage when necessary. |
+| Borrowed | State the expiry, e.g. until the next scan. Clone before retaining beyond it. |
+| Transferred | Sender stops using the object after handoff, including after returning it to a pool. |
+| Immutable | No writer may mutate reachable state after publication. A read-only accessor alone isn't enough. |
 
-```go
-// Good
-if x > 0 {
-    return y
-}
+- Passing a slice or map by value shares storage. `s[:n:n]` prevents append into
+  the tail, not writes to existing elements. `slices.Clone` and `maps.Clone` are
+  shallow. Clone a small retained window if it pins a large allocation.
+- Don't copy used locks, wait groups or atomics. Avoid hidden aliases through
+  nested pointers, map values and returned buffers. See [Tailscale views](https://github.com/tailscale/tailscale/blob/main/types/views/views.go).
+- Stop producing when `yield` returns false. Document single-use sequences and
+  borrowed elements. With `iter.Pull`, `defer stop()` for early exit.
 
-// Avoid
-if x > 0  // semicolon inserted here!
-{
-    return y
-}
-```
-
-## Functions
-
-- Use multiple return values for errors
-- Use `defer` for cleanup (runs on return)
-
-```go
-f, err := os.Open(name)
-if err != nil {
-    return err
-}
-defer f.Close()
-```
-
-## Data
-
-- `new(T)` — returns `*T`, zeroed value
-- `make(T, args)` — returns `T`, initialized (slices, maps, channels)
-- Use slices, not arrays
-- Check missing map keys with comma-ok idiom:
-
-```go
-v, ok := m[key]  // ok is false if key not present
-```
-
-## Methods
-
-- Value receivers: works on values and pointers
-- Pointer receivers: only works on pointers
-
-## Concurrency
-
-- **Don't communicate by sharing memory; share memory by communicating**
-- Use goroutines with `go`
-- Use channels for synchronization
-
-```go
-go list.Sort()  // run concurrently
-c := make(chan int)
-go func() { ...; c <- 1 }()
-<-c  // wait for completion
-```
-
-## Errors
-
-- Return errors, don't panic
-- `panic` is for unrecoverable situations
-- Use `defer` + `recover` only in special cases (e.g., package internals)
+[Effective Go](https://go.dev/doc/effective_go) · [Code Review Comments](https://go.dev/wiki/CodeReviewComments) · [When to use generics](https://go.dev/blog/when-generics)
