@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-labelledby="title desc">
+  <title id="title">C23</title>
+  <desc id="desc">A microprocessor joins a fan of gold and dark copper traces.</desc>
+  <path fill="#ff7545" d="M0 0h1200v210H0z"/>
+<defs>
+  <g id="pad">
+    <circle r="11" fill="currentColor"/>
+    <circle r="4.5" fill="#ff7545"/>
+  </g>
+  <g id="contacts" stroke="#ffe89a" stroke-width="9">
+    <path d="M-64-73v-14m16 14v-14m16 14v-14m16 14v-14m16 14v-14m16 14v-14m16 14v-14m16 14v-14m16 14v-14"/>
+  </g>
+  <path id="cell" d="M0 0h18v18H0zM22 0h18v18H22zM44 0h18v18H44zM66 0h18v18H66z"/>
+</defs>
+<g stroke-width="7" stroke-linejoin="round" fill="none">
+  <path stroke="#482232" d="M776 41h-50l-57-57M776 73H653l-48-48H489M776 121h-98l-57 57H465M776 169h-46l-53 53M944 57h88l71-71M944 105h268M944 137h86l56 56h127M944 169h41l58 58"/>
+  <path stroke="#ffe89a" d="M776 57h-86l-68-68M776 89H608l-33-33h-36M776 105H547l-33-33H404M776 153h-85l-68 68M944 41h51l55-55M944 89h126l46-46h106M944 121h106l45 45h63M944 153h65l70 70"/>
+  <path stroke="#b4302c" d="M776 137h-86l-84 84M944 73h108l56-56h100M577 124h-78l-23-23h-44M602 124l-27 27h-56"/>
+  <path stroke="#482232" stroke-width="6" d="M796 0v210M812 0v210M828 0v210M844 0v210M860 0v210M876 0v210M892 0v210M908 0v210M924 0v210"/>
+</g>
+<g color="#482232">
+  <use xlink:href="#pad" x="489" y="25"/>
+  <use xlink:href="#pad" x="465" y="178"/>
+  <use xlink:href="#pad" x="432" y="101"/>
+  <use xlink:href="#pad" x="519" y="151"/>
+  <circle cx="577" cy="124" r="6" fill="#b4302c"/>
+  <circle cx="602" cy="124" r="6" fill="#b4302c"/>
+</g>
+<g color="#ffe89a">
+  <use xlink:href="#pad" x="539" y="56"/>
+  <use xlink:href="#pad" x="404" y="72"/>
+  <use xlink:href="#pad" x="1158" y="166"/>
+</g>
+<g transform="translate(860 105)">
+  <use xlink:href="#contacts"/>
+  <use xlink:href="#contacts" transform="rotate(90)"/>
+  <use xlink:href="#contacts" transform="rotate(180)"/>
+  <use xlink:href="#contacts" transform="rotate(270)"/>
+  <path fill="#301c23" d="M-76-55l21-21H76V76H-76z"/>
+  <path fill="none" stroke="#ff7545" stroke-width="3" d="M-53-53H53V53H-53z"/>
+  <circle cx="64" cy="-64" r="5" fill="#fff4d8"/>
+  <g transform="translate(-42 -42)">
+    <use xlink:href="#cell" fill="#fff4d8"/>
+    <use xlink:href="#cell" y="22" fill="#ffd15d"/>
+    <use xlink:href="#cell" y="44" fill="#ff7545"/>
+    <use xlink:href="#cell" y="66" fill="#cb4033"/>
+  </g>
+</g>
+  <!-- Lettering: Bricolage Grotesque ExtraBold, optical size 96, outlined for Markdown renderers. -->
+  <path fill="#301c23" transform="translate(49.31 164.48) scale(0.180233)" d="M341 14Q257 14 197 -13Q137 -40 99 -88Q61 -136 44 -198Q26 -259 26 -328Q26 -399 44 -462Q62 -525 100 -572Q137 -620 196 -647Q255 -674 338 -674Q410 -674 462 -654Q514 -633 546 -598Q577 -562 589 -516Q601 -470 595 -420L446 -402Q448 -445 436 -476Q423 -507 398 -524Q372 -541 333 -541Q300 -541 274 -528Q249 -515 232 -489Q214 -463 205 -424Q196 -386 196 -335Q196 -269 212 -220Q228 -172 261 -146Q294 -119 344 -119Q390 -119 416 -140Q443 -161 454 -198Q465 -235 461 -281L614 -268Q619 -213 606 -162Q594 -112 562 -72Q529 -32 474 -9Q420 14 341 14ZM649 0V-166L893 -333Q914 -347 930 -362Q946 -378 957 -395Q968 -412 974 -430Q980 -447 980 -466Q980 -489 969 -506Q958 -523 938 -532Q919 -541 892 -541Q860 -541 840 -529Q819 -517 808 -498Q798 -478 796 -456Q793 -433 796 -411L644 -426Q635 -504 663 -560Q691 -615 751 -644Q811 -674 897 -674Q974 -674 1028 -650Q1083 -627 1112 -582Q1141 -537 1141 -474Q1141 -428 1128 -391Q1114 -354 1090 -324Q1065 -294 1032 -268Q1000 -242 962 -218L835 -137V-133L1149 -135V0ZM1439 14Q1373 14 1323 1Q1273 -12 1239 -38Q1205 -63 1188 -102Q1172 -140 1174 -192L1326 -215Q1325 -194 1332 -176Q1338 -157 1353 -143Q1368 -129 1391 -121Q1414 -113 1446 -113Q1478 -113 1502 -122Q1527 -132 1540 -151Q1554 -170 1554 -199Q1554 -240 1528 -265Q1503 -290 1446 -298Q1390 -306 1298 -296V-391L1490 -523V-527H1207V-661H1683V-534L1469 -384V-379Q1555 -384 1611 -358Q1667 -333 1694 -288Q1722 -242 1722 -185Q1722 -125 1690 -80Q1659 -36 1596 -11Q1534 14 1439 14Z"/>
+</svg>

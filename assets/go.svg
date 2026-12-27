@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-labelledby="title desc">
+  <title id="title">Go</title>
+  <desc id="desc">Three concurrent lanes weave over and under one another.</desc>
+  <path fill="#6fe6fa" d="M0 0h1200v210H0z"/>
+<defs>
+  <path id="navy" d="M417 42h67c107 0 147 126 254 126h208c77 0 92-63 169-63h114"/>
+  <path id="blue" d="M763 42h55c107 0 147 126 254 126h157"/>
+</defs>
+<g fill="none" stroke-linecap="round">
+  <path stroke="#1263d8" stroke-width="43" d="M366 105h71c72 0 91-63 166-63h160"/>
+  <path stroke="#fffdf2" stroke-width="43" d="M332 168h275c77 0 92-63 169-63s92-63 169-63h282"/>
+  <use xlink:href="#navy" stroke="#6fe6fa" stroke-width="59"/>
+  <use xlink:href="#navy" stroke="#052c52" stroke-width="43"/>
+  <use xlink:href="#blue" stroke="#6fe6fa" stroke-width="59" stroke-linecap="butt"/>
+  <use xlink:href="#blue" stroke="#1263d8" stroke-width="43"/>
+  <g stroke-width="8">
+    <path stroke="#1472de" d="M326 49h32M473 9h70M459 202h71M1049 8h125"/>
+    <path stroke="#fffdf2" d="M393 137h64M734 202h71M1130 136h60"/>
+    <path stroke="#052c52" d="M302 75h26M727 11h34M303 137h9M1042 202h78"/>
+  </g>
+</g>
+<g fill="#6fe6fa">
+  <circle cx="417" cy="42" r="8"/>
+  <circle cx="366" cy="105" r="8"/>
+  <circle cx="332" cy="168" r="8"/>
+</g>
+  <!-- Lettering: Bricolage Grotesque ExtraBold, optical size 96, outlined for Markdown renderers. -->
+  <path fill="#052c52" transform="translate(49.13 164.48) scale(0.180233)" d="M301 14Q215 14 154 -29Q92 -72 60 -148Q27 -225 27 -325Q27 -399 46 -462Q64 -526 103 -574Q142 -621 202 -648Q262 -674 345 -674Q415 -674 466 -655Q516 -636 548 -602Q580 -568 593 -524Q606 -479 601 -428L450 -410Q452 -455 439 -484Q426 -512 400 -526Q375 -540 339 -540Q296 -540 264 -517Q232 -494 214 -448Q197 -402 197 -333Q197 -282 207 -242Q217 -201 237 -174Q257 -146 286 -132Q316 -117 354 -117Q392 -117 419 -130Q446 -144 460 -168Q475 -191 475 -222H371V-336H619V-212V0H508V-178H499Q494 -116 470 -73Q445 -30 402 -8Q360 14 301 14ZM921 14Q845 14 786 -16Q727 -47 694 -108Q661 -170 661 -263Q661 -360 696 -422Q730 -483 790 -512Q849 -542 924 -542Q1002 -542 1060 -512Q1119 -481 1152 -420Q1184 -358 1184 -264Q1184 -167 1150 -106Q1115 -44 1056 -15Q996 14 921 14ZM925 -105Q956 -105 977 -122Q998 -140 1009 -174Q1020 -208 1020 -255Q1020 -307 1008 -342Q996 -378 974 -397Q951 -416 919 -416Q889 -416 868 -398Q847 -381 836 -347Q825 -313 825 -265Q825 -189 852 -147Q878 -105 925 -105Z"/>
+</svg>

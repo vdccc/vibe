@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-labelledby="title desc">
+  <title id="title">Elixir</title>
+  <desc id="desc">A violet drop hangs in a constellation of orbiting lights.</desc>
+  <path fill="#26163f" d="M0 0h1200v210H0z"/>
+<defs>
+  <path id="flare" d="M0-24C3-5 5-3 20 0 5 3 3 5 0 24-3 5-5 3-20 0-5-3-3-5 0-24Z"/>
+  <g id="satellite" stroke="#26163f" stroke-width="4">
+    <circle r="13" fill="#ffae83"/>
+    <path d="M-8 0a8 8 0 0 1 8-8" fill="none" stroke="#fff0ef" stroke-width="2.5"/>
+  </g>
+</defs>
+<g fill="none" stroke="#6841a8" stroke-width="2">
+  <circle cx="847" cy="108" r="149" fill="#392162" stroke="none"/>
+  <circle cx="847" cy="108" r="175"/>
+  <circle cx="847" cy="108" r="204"/>
+  <circle cx="847" cy="108" r="234"/>
+  <circle cx="847" cy="108" r="264"/>
+  <circle cx="847" cy="108" r="294"/>
+  <circle cx="847" cy="108" r="324"/>
+  <ellipse cx="847" cy="108" rx="264" ry="46" transform="rotate(-15 847 108)" stroke="#ecb8fc" stroke-width="3"/>
+</g>
+<g fill="#fff1d2">
+  <use xlink:href="#flare" transform="translate(547 76) scale(.8)"/>
+  <use xlink:href="#flare" transform="translate(722 47) scale(.45)"/>
+  <use xlink:href="#flare" transform="translate(1004 156) scale(1.25)"/>
+  <use xlink:href="#flare" transform="translate(1137 59) scale(.55)"/>
+  <circle cx="485" cy="128" r="4"/><circle cx="697" cy="138" r="4"/>
+  <circle cx="950" cy="39" r="4"/><circle cx="1170" cy="143" r="4"/>
+</g>
+<g transform="translate(847 0)">
+  <path fill="#ebc3ff" d="M13 8C-16 40-78 85-78 133c0 41 36 68 78 68s76-31 76-68C76 88 18 61 13 8Z"/>
+  <path fill="#a167ff" d="M13 8C-6 69-47 92-47 135c0 30 18 55 47 66 44 0 76-31 76-68C76 88 18 61 13 8Z"/>
+  <path fill="#6937cd" d="M13 8C-1 75 28 90 28 133c0 29-8 53-28 68 44 0 76-31 76-68C76 88 18 61 13 8Z"/>
+  <path fill="#502697" d="M-47 135c0 30 18 55 47 66 36 0 66-21 74-53-23 27-85 29-121-13Z"/>
+  <path fill="#d68bff" d="M13 8C-16 40-78 85-78 133c0 41 36 68 78 68-32-14-57-38-57-76 0-42 45-77 70-117Z"/>
+  <path fill="#fff0ef" d="M-48 103Q-30 70-4 44-27 81-31 108c-2 15-24 10-17-5Z"/>
+</g>
+<path fill="none" stroke="#fff0ef" stroke-width="4" d="M592 176C599 201 719 190 859 152S1110 64 1102 40"/>
+<use xlink:href="#satellite" x="1022" y="96"/>
+<use xlink:href="#satellite" x="642" y="141"/>
+<use xlink:href="#flare" transform="translate(905 124) scale(.86)" fill="#fff1d2"/>
+  <!-- Lettering: Bricolage Grotesque ExtraBold, optical size 96, outlined for Markdown renderers. -->
+  <path fill="#fff0ef" transform="translate(46.99 166.00) scale(0.175243)" d="M40 0V-660H202V0ZM161 0V-135H512V0ZM161 -272V-393H466V-272ZM161 -525V-660H512V-525ZM563 0V-700H725V0ZM784 0V-528H946V0ZM864 -566Q818 -566 794 -586Q769 -605 769 -642Q769 -680 794 -700Q818 -719 864 -719Q911 -719 936 -699Q960 -679 960 -642Q960 -606 936 -586Q911 -566 864 -566ZM973 0 1139 -265 975 -528H1163L1240 -357H1245L1320 -528H1506L1347 -265L1508 0H1317L1244 -168H1240L1159 0ZM1535 0V-528H1697V0ZM1615 -566Q1569 -566 1544 -586Q1520 -605 1520 -642Q1520 -680 1544 -700Q1569 -719 1615 -719Q1662 -719 1686 -699Q1711 -679 1711 -642Q1711 -606 1686 -586Q1662 -566 1615 -566ZM1756 0V-287V-528H1896V-318H1904Q1910 -402 1928 -450Q1945 -499 1972 -520Q1998 -540 2031 -540Q2049 -540 2068 -535Q2088 -530 2107 -519L2099 -339Q2077 -352 2056 -358Q2035 -365 2016 -365Q1984 -365 1962 -347Q1940 -329 1928 -294Q1917 -259 1917 -209V0Z"/>
+</svg>
